@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MonetizeStudio CRM</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <div class="logo-mark">M</div>
+      <div>
+        <div class="logo-name">MonetizeStudio</div>
+        <div class="logo-sub">CRM Platform</div>
+      </div>
+    </div>
+    <div class="ws-switcher">
+      <button class="ws-btn" id="ws-toggle" onclick="toggleWsDropdown()">
+        <div class="ws-ico" id="ws-ico">🏢</div>
+        <div class="ws-info">
+          <div class="ws-label" id="ws-label">MonetizeStudio</div>
+          <div class="ws-sub-label" id="ws-sub-label">Operator View</div>
+        </div>
+        <span class="ws-chevron" id="ws-chevron">▾</span>
+      </button>
+      <div class="ws-dropdown" id="ws-dropdown">
+        <div class="ws-option" onclick="switchWorkspace('op')">
+          <span class="ws-opt-ico">🏢</span>
+          <div>
+            <div class="ws-opt-name">MonetizeStudio</div>
+            <div class="ws-opt-sub">Operator View</div>
+          </div>
+          <span class="ws-check" id="check-op">✓</span>
+        </div>
+        <div class="ws-option" id="client-ws-option" onclick="switchWorkspace('cl')">
+          <span class="ws-opt-ico">🎬</span>
+          <div>
+            <div class="ws-opt-name" id="client-ws-name">Jake Austin</div>
+            <div class="ws-opt-sub">UGC Creator</div>
+          </div>
+          <span class="ws-check hidden" id="check-cl">✓</span>
+        </div>
+      </div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidebar-footer">
+      <div class="status-dot"></div>
+      <span>Data saved locally</span>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <div class="breadcrumb" id="breadcrumb">
+        <span id="bc-ws">MonetizeStudio</span>
+        <span class="bc-sep">›</span>
+        <span id="bc-page">Overview</span>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-btn" onclick="exportData()" title="Export data">↓ Export</button>
+        <div class="avatar">B</div>
+      </div>
+    </header>
+
+    <div class="content" id="content">
+      <!-- Views injected by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay hidden" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modal-title">Add Entry</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" id="modal-save-btn" onclick="saveModal()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
